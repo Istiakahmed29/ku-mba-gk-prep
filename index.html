@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KU MBA GK Prep — Khulna University MBA (BAD &amp; HRM) GK Notes + Quiz</title>
+<meta name="description" content="Khulna University MBA admission GK preparation: 374 notes Q&A, 370 practice MCQs, BAD & HRM mocks, PDF download. Recent affairs + business/economy focused.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#home" data-nav="home">🎓 KU MBA GK Prep</a>
+    <nav class="nav">
+      <button data-nav="home" class="nav-btn active">Home</button>
+      <button data-nav="read" class="nav-btn">📖 পড়ো (Notes)</button>
+      <button data-nav="quiz" class="nav-btn">✍️ Quiz Practice</button>
+      <button data-nav="mock" class="nav-btn">⏱️ Mock Test</button>
+      <button data-nav="progress" class="nav-btn">📊 Progress</button>
+      <button data-nav="pdf" class="nav-btn">⬇️ PDF</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <h1>খুলনা বিশ্ববিদ্যালয় MBA ভর্তি — GK প্রস্তুতি</h1>
+      <p class="hero-sub">BAD ও HRM দুই department-এর জন্যই। প্রথমে notes পড়ো, তারপর quiz দিয়ে নিজেকে যাচাই করো। Recent affairs + business/economy-তে সবচেয়ে বেশি জোর — ঠিক যেভাবে KU-তে প্রশ্ন আসে।</p>
+      <div class="hero-stats" id="heroStats"></div>
+      <div class="hero-cta">
+        <button class="btn primary big" data-nav="read">📖 Notes পড়া শুরু করো</button>
+        <button class="btn big" data-nav="quiz">✍️ Quiz practice করো</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card exam-card">
+        <h3>BAD — MBA (Regular)</h3>
+        <ul>
+          <li><b>Written:</b> 3 January 2027, 10:00–11:00 am (1 hour)</li>
+          <li><b>GK:</b> Recent Knowledge (Business &amp; Economy) — <b>10 marks</b></li>
+          <li><b>Written total:</b> 60 (English 40 + Math/Analytical 10 + GK 10), pass 24</li>
+          <li><b>Viva:</b> 30 · <b>Academic:</b> 10 · <b>Total:</b> 100 · <b>Seats:</b> 40</li>
+        </ul>
+        <button class="btn small primary" data-mock="bad">BAD Mock দাও (10 প্রশ্ন)</button>
+      </div>
+      <div class="card exam-card">
+        <h3>HRM — MBA in HRM</h3>
+        <ul>
+          <li><b>Written:</b> 4 January 2027, 10:00–11:00 am (1 hour)</li>
+          <li><b>GK:</b> General Knowledge — <b>15 marks</b></li>
+          <li><b>Written total:</b> 70 (English 45 + GK 15 + Math/Analytical 10), pass 28</li>
+          <li><b>Viva:</b> 30 · <b>Total:</b> 100 · <b>Seats:</b> 40</li>
+        </ul>
+        <button class="btn small primary" data-mock="hrm">HRM Mock দাও (15 প্রশ্ন)</button>
+      </div>
+    </div>
+    <p class="note">Application deadline: <b>20 December 2026</b> · Fee: Tk 1,500 (both) · কোনো circular-এ negative marking-এর কথা বলা নেই। <span id="countdown"></span></p>
+
+    <div class="card">
+      <h3>কীভাবে পড়বে — ২ দিনের plan</h3>
+      <ol class="plan">
+        <li><b>Day 1 সকাল:</b> Notes-এ <b>সাম্প্রতিক বাংলাদেশ + Business/Economy</b> পড়ো (BAD-এর 10 marks-এর প্রায় পুরোটাই এখান থেকে)।</li>
+        <li><b>Day 1 বিকেল:</b> <b>Management / HRM / Marketing / Finance</b> — viva-তেও (30 marks) কাজে লাগবে।</li>
+        <li><b>Day 2:</b> বাকি category দ্রুত পড়ো + <b>★ Important</b> গুলো আবার দেখো।</li>
+        <li><b>প্রতিদিন:</b> Quiz-এ ★ practice → একটা BAD mock + একটা HRM mock → ভুলগুলো retry।</li>
+        <li><b>পরীক্ষার আগের রাত:</b> শুধু ★ আর তোমার ভুলের তালিকা।</li>
+      </ol>
+      <div class="hero-cta">
+        <button class="btn" data-nav="read">Notes খোলো</button>
+        <button class="btn" id="homeStarBtn">★ Important practice</button>
+        <button class="btn" data-nav="pdf">PDF download</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>কোন topic থেকে কত প্রশ্ন আসতে পারে?</h3>
+      <p>KU Management School-এর পাওয়া যাওয়া GK প্রশ্ন (D-Unit 2025–26, 10/10-ই ছিল Bangladesh/business/ICT) আর official circular-এর label থেকে সাজানো আনুমানিক weight:</p>
+      <div class="table-wrap"><table>
+        <tr><th>Topic</th><th>BAD (10)</th><th>HRM (15)</th></tr>
+        <tr><td>Business / Economy / Finance</td><td>50–70%</td><td>30–40%</td></tr>
+        <tr><td>সাম্প্রতিক বাংলাদেশ</td><td>15–25%</td><td>20–30%</td></tr>
+        <tr><td>সাম্প্রতিক বিশ্ব</td><td>5–10%</td><td>10–15%</td></tr>
+        <tr><td>Science / ICT / AI</td><td>5–10%</td><td>5–10%</td></tr>
+        <tr><td>Static GK (history, geography, sports, awards)</td><td>0–10%</td><td>15–25%</td></tr>
+      </table></div>
+      <p class="note">সৎ কথা: KU MBA (BAD/HRM)-এর আসল পুরনো GK প্রশ্নপত্র অনলাইনে পাওয়া যায়নি। এই weight official label + একই school-এর D-Unit GK + তুলনামূলক DU business-school প্রশ্ন থেকে অনুমান করা। যেসব তথ্য পুরোপুরি যাচাই করা যায়নি, notes-এ ⚠ দিয়ে চিহ্নিত আছে — quiz-এ সেগুলো single-answer প্রশ্ন করা হয়নি।</p>
+    </div>
+  </section>
+
+  <!-- READ -->
+  <section id="view-read" class="view hidden">
+    <h2>📖 Notes — প্রশ্ন ও উত্তর</h2>
+    <p class="note">প্রথমবার উত্তরসহ পড়ো। দ্বিতীয়বার “উত্তর লুকাও” চালু করে নিজে বলার চেষ্টা করো, তারপর click করে মেলাও।</p>
+    <div class="toolbar">
+      <input id="readSearch" type="search" placeholder="খুঁজো… (যেমন: Nobel, budget, Bangladesh Bank)">
+      <label class="chk"><input type="checkbox" id="readStar"> ★ শুধু Important</label>
+      <label class="chk"><input type="checkbox" id="readHide"> উত্তর লুকাও</label>
+    </div>
+    <div class="chips" id="readCats"></div>
+    <p class="note" id="readCount"></p>
+    <div id="readList"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view hidden">
+    <h2>✍️ Quiz Practice</h2>
+    <div id="quizSetup">
+      <p class="note">প্রতিটা প্রশ্নে 4টা option। Select করলেই সাথে সাথে সঠিক/ভুল, সঠিক উত্তর আর explanation দেখাবে।</p>
+      <div class="grid2">
+        <button class="mode-card" data-quizmode="all"><b>সব প্রশ্ন</b><span id="qcAll"></span></button>
+        <button class="mode-card" data-quizmode="star"><b>★ Important</b><span id="qcStar"></span></button>
+        <button class="mode-card" data-quizmode="tricky"><b>🧩 Tricky</b><span id="qcTricky"></span></button>
+        <button class="mode-card" data-quizmode="wrong"><b>↩ ভুলগুলো আবার</b><span id="qcWrong"></span></button>
+      </div>
+      <h3>Category অনুযায়ী practice</h3>
+      <div class="chips" id="quizCats"></div>
+    </div>
+    <div id="quizPlay" class="hidden">
+      <div class="quiz-head"><span id="quizProgressText"></span><span id="quizScoreText"></span></div>
+      <div class="progress"><div id="quizBar"></div></div>
+      <div class="card quiz-card">
+        <div class="q-tags" id="qTags"></div>
+        <p class="q-text" id="qText"></p>
+        <div id="qOpts"></div>
+        <div id="qFeedback" class="hidden"></div>
+        <div class="quiz-actions">
+          <button class="btn primary hidden" id="qNext">পরের প্রশ্ন →</button>
+          <button class="btn" id="qQuit">Practice শেষ করো</button>
+        </div>
+      </div>
+    </div>
+    <div id="quizDone" class="hidden card"></div>
+  </section>
+
+  <!-- MOCK -->
+  <section id="view-mock" class="view hidden">
+    <h2>⏱️ Mock Test</h2>
+    <div id="mockSetup">
+      <p class="note">আসল পরীক্ষার মতো: মাঝখানে feedback নেই, শেষে score আর ভুলের review। BAD mock business-weighted, HRM mock broader।</p>
+      <div class="grid2">
+        <button class="mode-card" data-mock="bad"><b>BAD Mock</b><span>10 প্রশ্ন · Recent Knowledge (Business &amp; Economy)</span></button>
+        <button class="mode-card" data-mock="hrm"><b>HRM Mock</b><span>15 প্রশ্ন · General Knowledge</span></button>
+      </div>
+    </div>
+    <div id="mockPlay" class="hidden">
+      <div class="quiz-head"><span id="mockProgressText"></span><span id="mockTimer"></span></div>
+      <div class="progress"><div id="mockBar"></div></div>
+      <div class="card quiz-card">
+        <p class="q-text" id="mText"></p>
+        <div id="mOpts"></div>
+        <div class="quiz-actions">
+          <button class="btn primary" id="mNext">পরের প্রশ্ন →</button>
+          <button class="btn" id="mQuit">Mock ছেড়ে দাও</button>
+        </div>
+      </div>
+    </div>
+    <div id="mockDone" class="hidden"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="view-progress" class="view hidden">
+    <h2>📊 তোমার Progress</h2>
+    <div id="progressBody"></div>
+    <button class="btn danger" id="resetProgress">Progress reset করো</button>
+  </section>
+
+  <!-- PDF -->
+  <section id="view-pdf" class="view hidden">
+    <h2>⬇️ PDF Notes</h2>
+    <div class="card">
+      <p>Print করে বা ফোনে offline পড়ার জন্য 19 পৃষ্ঠার PDF notes (প্রশ্ন-উত্তর table + 60 MCQ অনুশীলনী + পরীক্ষার আগের রাতের checklist)।</p>
+      <p><a class="btn primary" href="notes.pdf" download>📄 PDF download করো (notes.pdf)</a></p>
+      <p class="note">PDF-তে quiz-এর সব capsule প্রশ্ন নেই — এই website-এর Notes অংশটাই সবচেয়ে complete (374 Q&amp;A)। PDF-এর exam structure অংশে আগের session-এর নম্বর আছে; 2026–27-এ BAD written 60 (GK 10), HRM written 70 (GK 15) — GK-এর নম্বর একই।</p>
+      <p><button class="btn" onclick="window.print()">🖨️ এই পেজ print করো</button></p>
+    </div>
+    <div class="card">
+      <h3>সূত্র ও যাচাই</h3>
+      <ul>
+        <li>Exam structure: Khulna University official circulars (ku.ac.bd) — BAD MBA Regular 2026–27 ও HRM MBA Prospectus 2026–27।</li>
+        <li>Past-question evidence: KU D-Unit 2025–26 GK (Management &amp; Business Administration School) — Rooppur, WTO, WEF HQ, Matarbari, BIDA, LDC, ChatGPT/OpenAI, 5G, BEZA।</li>
+        <li>Recent facts: December 2026 পর্যন্ত যাচাই করা; Current Affairs ও Zubair's/Jubair's GK Capsule-এর topic অন্তর্ভুক্ত।</li>
+        <li>⚠ পরীক্ষার সপ্তাহে আবার যাচাই করো: রাষ্ট্রপতির তথ্য, July Charter referendum-এর exact %, FY26 export-এর অঙ্ক, নতুন UN মহাসচিব।</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>KU MBA GK Prep — তৈরি December 2026 · BAD written 3 Jan 2027 · HRM written 4 Jan 2027 · শুভকামনা! 🍀</p>
+</footer>
+
+<div id="printArea"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
