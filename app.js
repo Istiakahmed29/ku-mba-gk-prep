@@ -299,5 +299,36 @@ $("#resetProgress").addEventListener("click", () => {
 $("#printArea").innerHTML = "<h2>KU MBA GK Notes — সব প্রশ্ন-উত্তর</h2>" + D.read.map(it =>
   `<div class="qa"><p class="q">${it.star?"★ ":""}${esc(it.q)}</p><p class="a">উত্তর: <b>${esc(it.a)}</b></p>${it.expl?`<p class="expl">${esc(it.expl)}</p>`:""}</div>`).join("");
 
+/* ---------- PDF download (assembled in browser from base64 parts) ---------- */
+(function(){
+  const link = document.querySelector('a[href="notes.pdf"]');
+  if(!link) return;
+  link.addEventListener("click", async e => {
+    e.preventDefault();
+    const old = link.textContent;
+    link.textContent = "⏳ PDF তৈরি হচ্ছে…";
+    try{
+      let b64 = "";
+      for(let i=1;i<=8;i++){
+        const r = await fetch("notes.pdf.b64.part"+i);
+        if(!r.ok) throw new Error("part "+i);
+        b64 += (await r.text()).replace(/\s+/g,"");
+      }
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
+      const a = document.createElement("a");
+      a.href = url; a.download = "ku-mba-gk-notes.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 4000);
+      link.textContent = "✅ PDF download হয়েছে — আবার চাইলে click করো";
+    }catch(err){
+      link.textContent = old;
+      alert("PDF তৈরি করা যায়নি। Notes অংশ থেকে print করে নাও, অথবা পরে আবার চেষ্টা করো।");
+    }
+  });
+})();
+
 show("home");
 })();
