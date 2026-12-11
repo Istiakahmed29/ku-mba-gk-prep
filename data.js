@@ -1,0 +1,1 @@
+window.GK_DATA=(function(){var P=window.GK_PARTS||[];var out={meta:{},cats:[],read:[],quiz:[]};P.forEach(function(p){if(p.meta)out.meta=p.meta;if(p.cats)out.cats=p.cats;if(p.read)out.read=out.read.concat(p.read);if(p.quiz)out.quiz=out.quiz.concat(p.quiz);});return out;})();
