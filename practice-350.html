@@ -89,7 +89,20 @@ font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--te
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;line-height:1.7}
 .hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.dark{--bg:#000000;--card:#0B0F14;--surface:#11161D;--text:#E6EDF3;--muted:#9AA7B4;
+--accent:#818CF8;--accent-hover:#A5B4FC;--accent-bg:#1B1F3B;--border:#232B36;
+--ok-bg:#06281A;--ok-text:#4ADE80;--ok-border:#22C55E;
+--bad-bg:#2E0E0B;--bad-text:#F87171;--bad-border:#EF4444}
+body.dark .card{box-shadow:none}
+body.dark .mode:hover{box-shadow:0 6px 20px rgba(129,140,248,.14)}
+body.dark .opt.correct .lab,body.dark .opt.wrong .lab{color:#000}
+body{transition:background .25s ease,color .25s ease}
+.themeBtn{position:fixed;top:16px;right:16px;z-index:10;border:1.5px solid var(--border);
+background:var(--card);color:var(--text);border-radius:99px;padding:9px 16px;font-family:inherit;
+font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.themeBtn:hover{border-color:var(--accent);color:var(--accent)}
 </style></head><body>
+<button class="themeBtn" id="themeBtn" aria-label="Toggle night mode">🌙 Night</button>
 <div class="wrap">
 <header>
 <div class="kicker">Khulna University · MBA Admission</div>
@@ -362,6 +375,18 @@ document.addEventListener('keydown',function(e){
     var opts=el('opts').querySelectorAll('.opt');
     var i=LABELS.indexOf(k); if(opts[i])answer(i,opts[i]);
   }else if(e.key==='Enter'&&el('nextBtn').style.display==='block'){nextQ();}
+});
+function applyTheme(dark){
+  document.body.classList.toggle('dark',dark);
+  el('themeBtn').textContent=dark?'☀️ Day':'🌙 Night';
+  try{localStorage.setItem('ku-gk-theme',dark?'dark':'light');}catch(e){}
+}
+var savedTheme=null;
+try{savedTheme=localStorage.getItem('ku-gk-theme');}catch(e){}
+if(savedTheme)applyTheme(savedTheme==='dark');
+else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)applyTheme(true);
+el('themeBtn').addEventListener('click',function(){
+  applyTheme(!document.body.classList.contains('dark'));
 });
 refreshHome();
 </script></body></html>
