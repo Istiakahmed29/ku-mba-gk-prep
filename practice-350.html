@@ -117,6 +117,7 @@ font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.
 <button class="mode" style="padding:12px 20px" id="resumeBtn"><span class="go" style="margin:0">Resume →</span></button>
 </div>
 <div class="modes">
+<button class="mode" data-mode="seq"><h2>Start to Finish · 1–350</h2><p>All 350 questions in the original order, no shuffle — question 1 to 350.</p><span class="go">Start from question 1 →</span></button>
 <button class="mode" data-mode="full"><h2>Full Practice</h2><p>All 350 questions, shuffled. Correct answers auto-advance; mistakes return later in the round and are reviewed at the end.</p><span class="go">Start practising →</span></button>
 <button class="mode" data-mode="quick"><h2>Quick 25</h2><p>A short mixed session of 25 questions — perfect for daily practice.</p><span class="go">Start 25 →</span></button>
 <button class="mode" data-mode="weak"><h2>Weak Topics</h2><p>Questions from the topics where your accuracy is lowest, based on your practice so far.</p><span class="go" id="weakGo">Start →</span></button>
@@ -177,7 +178,7 @@ function show(view){['home','quiz','progressView'].forEach(function(v){el(v).cla
   try{window.scrollTo(0,0);}catch(e){}}
 
 var S=null; // session {mode,queue:[n],pos,right,wrong,wrongList:[{n,yours}],retried:{},answeredCurrent}
-var MODE_NAMES={full:'Full Practice · 350',quick:'Quick 25',weak:'Weak Topics',retry:'Retry Mistakes'};
+var MODE_NAMES={seq:'Start to Finish · 1–350',full:'Full Practice · 350',quick:'Quick 25',weak:'Weak Topics',retry:'Retry Mistakes'};
 
 function topicStats(t){if(!store.topics[t])store.topics[t]={att:0,ok:0};return store.topics[t];}
 function weakTopics(){
@@ -188,11 +189,12 @@ function startSession(mode,queue){
   S={mode:mode,queue:queue,pos:0,right:0,wrong:0,wrongList:[],retried:{},answeredCurrent:false};
   el('modeName').textContent=MODE_NAMES[mode];
   el('quizCard').classList.remove('hidden'); el('doneCard').classList.add('hidden');
-  show('quiz'); render(); persist();
+  show('quiz'); syncRestartLabels(); render(); persist();
 }
 function persist(){store.session=S;save();}
 function startMode(mode){
-  if(mode==='full')startSession('full',shuffle(DATA.map(function(q){return q.n;})));
+  if(mode==='seq')startSession('seq',DATA.map(function(q){return q.n;}));
+  else if(mode==='full')startSession('full',shuffle(DATA.map(function(q){return q.n;})));
   else if(mode==='quick')startSession('quick',shuffle(DATA.map(function(q){return q.n;})).slice(0,25));
   else if(mode==='weak'){
     var wt=weakTopics().slice(0,3);
@@ -254,7 +256,7 @@ function answer(i,btn){
     if(!S.wrongList.some(function(w){return w.n===q.n;}))
       S.wrongList.push({n:q.n,yours:q.opts[i]});
     // spaced repetition: bring it back ~10 questions later in this round (once)
-    if(!S.retried[q.n] && S.pos+10<S.queue.length){
+    if(S.mode!=='seq' && !S.retried[q.n] && S.pos+10<S.queue.length){
       S.retried[q.n]=true;
       S.queue.splice(S.pos+10,0,q.n);
     }
@@ -355,11 +357,12 @@ document.querySelectorAll('.mode[data-mode]').forEach(function(b){
 el('resumeBtn').addEventListener('click',function(){
   S=store.session; el('modeName').textContent=MODE_NAMES[S.mode];
   el('quizCard').classList.remove('hidden'); el('doneCard').classList.add('hidden');
-  show('quiz'); render();
+  show('quiz'); syncRestartLabels(); render();
 });
 el('nextBtn').addEventListener('click',nextQ);
 el('restartBtn').addEventListener('click',function(){if(S)startMode(S.mode);});
 el('againBtn').addEventListener('click',function(){if(S)startMode(S.mode);});
+function syncRestartLabels(){var t=(S&&S.mode==='seq')?'↺ Restart from question 1':'🔀 Shuffle & restart';el('restartBtn').textContent=t;el('againBtn').textContent=(S&&S.mode==='seq')?'Restart from question 1':'Shuffle and start again';}
 function goHome(){refreshHome();show('home');}
 el('homeBtn').addEventListener('click',goHome);
 el('doneHomeBtn').addEventListener('click',goHome);
