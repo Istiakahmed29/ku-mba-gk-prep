@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KU MBA Practice — GK or English?</title>
+<style>
+:root{--bg:#F5F7FB;--card:#FFFFFF;--text:#182230;--muted:#667085;--accent:#4F46E5;
+--accent-bg:#EEF2FF;--border:#E4EAF2}
+body.dark{--bg:#000000;--card:#0B0F14;--text:#E6EDF3;--muted:#9AA7B4;--accent:#818CF8;
+--accent-bg:#1B1F3B;--border:#232B36}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.5;transition:background .25s ease,color .25s ease}
+.wrap{max-width:780px;margin:0 auto;padding:24px 32px 48px}
+@media(max-width:640px){.wrap{padding:16px 16px 40px}}
+header{text-align:center;padding:36px 0 8px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+h1{font-size:34px;line-height:1.25;margin:8px 0}
+@media(max-width:640px){h1{font-size:27px}}
+header p{color:var(--muted);font-size:16px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+@media(max-width:640px){.choices{grid-template-columns:1fr}}
+.choice{display:block;background:var(--card);border:1.5px solid var(--border);border-radius:20px;
+padding:34px 26px;text-align:center;text-decoration:none;color:var(--text);
+transition:border-color .15s,box-shadow .15s,transform .15s}
+.choice:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(79,70,229,.12);transform:translateY(-2px)}
+.choice .icon{font-size:46px;display:block;margin-bottom:12px}
+.choice h2{font-size:26px;margin-bottom:8px}
+.choice p{color:var(--muted);font-size:15px}
+.choice .go{color:var(--accent);font-weight:700;margin-top:16px;display:block;font-size:16px}
+.themeBtn{position:fixed;top:16px;right:16px;z-index:10;border:1.5px solid var(--border);
+background:var(--card);color:var(--text);border-radius:99px;padding:9px 16px;font-family:inherit;
+font-size:14px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px;line-height:1.7}
+</style></head><body>
+<button class="themeBtn" id="themeBtn" aria-label="Toggle night mode">🌙 Night</button>
+<div class="wrap">
+<header>
+<div class="kicker">Khulna University · MBA Admission</div>
+<h1>What will you practise?</h1>
+<p>BAD exam 3 Jan 2027 · HRM exam 4 Jan 2027</p>
+</header>
+<div class="choices">
+<a class="choice" href="practice-350.html">
+<span class="icon">🌍</span><h2>General Knowledge</h2>
+<p>350 MCQs — recent Bangladesh &amp; world, business &amp; economy, management, sports and more.</p>
+<span class="go">Practise GK →</span></a>
+<a class="choice" href="english-320.html">
+<span class="icon">📘</span><h2>English</h2>
+<p>320 MCQs — grammar, vocabulary, idioms, sentence correction and reading comprehension.</p>
+<span class="go">Practise English →</span></a>
+</div>
+<footer>Both parts have shuffled &amp; start-to-finish modes, weak-topic practice,<br>
+mistake retry, progress tracking and AMOLED night mode.</footer>
+</div>
+<script>
+function applyTheme(dark){
+  document.body.classList.toggle('dark',dark);
+  document.getElementById('themeBtn').textContent=dark?'☀️ Day':'🌙 Night';
+  try{localStorage.setItem('ku-practice-theme',dark?'dark':'light');}catch(e){}
+}
+var saved=null;
+try{saved=localStorage.getItem('ku-practice-theme')||localStorage.getItem('ku-gk-theme')||localStorage.getItem('ku-english-theme');}catch(e){}
+if(saved)applyTheme(saved==='dark');
+else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)applyTheme(true);
+document.getElementById('themeBtn').addEventListener('click',function(){
+  applyTheme(!document.body.classList.contains('dark'));
+});
+</script></body></html>
