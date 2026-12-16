@@ -187,7 +187,7 @@ function weakTopics(){
     .sort(function(a,b){return store.topics[a].ok/store.topics[a].att-store.topics[b].ok/store.topics[b].att;});
 }
 function startSession(mode,queue){
-  S={mode:mode,queue:queue,pos:0,right:0,wrong:0,wrongList:[],retried:{},answeredCurrent:false};
+  S={mode:mode,queue:queue,pos:0,right:0,wrong:0,wrongList:[],retried:{},answeredCurrent:false,lastAnswer:null};
   el('modeName').textContent=MODE_NAMES[mode];
   el('quizCard').classList.remove('hidden'); el('doneCard').classList.add('hidden');
   show('quiz'); syncRestartLabels(); render(); persist();
@@ -238,7 +238,7 @@ function render(){
 }
 function answer(i,btn){
   if(S.answeredCurrent)return;
-  S.answeredCurrent=true;
+  S.answeredCurrent=true; S.lastAnswer=i;
   var q=byN(S.queue[S.pos]);
   var ok=i===q.a;
   var opts=el('opts').querySelectorAll('.opt');
@@ -274,6 +274,7 @@ function answer(i,btn){
 function updateScore(){el('stDone').textContent=S.right+S.wrong;el('stRight').textContent=S.right;el('stWrong').textContent=S.wrong;}
 function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function nextQ(){
+  S.lastAnswer=null;
   S.pos++;
   if(S.pos>=S.queue.length){finish();return;}
   render(); persist();
@@ -343,6 +344,23 @@ function renderProgress(){
     list.appendChild(d);
   });
 }
+function restoreAnswered(){
+  if(!S.answeredCurrent||S.lastAnswer===null||S.lastAnswer===undefined)return;
+  var q=byN(S.queue[S.pos]); var i=S.lastAnswer; var ok=i===q.a;
+  var opts=el('opts').querySelectorAll('.opt');
+  opts.forEach(function(o,j){o.disabled=true; if(j===q.a)o.classList.add('correct');});
+  if(ok){
+    el('fbOk').innerHTML='✅ Correct!'+(q.e?'<div class="expl">Explanation: '+escapeHtml(q.e)+'</div>':'');
+    el('fbOk').style.display='block';
+  }else{
+    if(opts[i])opts[i].classList.add('wrong');
+    el('fbBad').innerHTML='❌ Wrong. Correct answer: ('+LABELS[q.a]+') '+escapeHtml(q.opts[q.a])+
+      (q.e?'<div class="expl">Explanation: '+escapeHtml(q.e)+'</div>':'');
+    el('fbBad').style.display='block';
+  }
+  el('nextBtn').textContent=(S.pos===S.queue.length-1)?'See result →':'Next question →';
+  el('nextBtn').style.display='block';
+}
 function refreshHome(){
   el('retryGo').textContent=store.mistakes.length?
     'Start · '+store.mistakes.length+' saved mistakes →':'Start →';
@@ -360,7 +378,7 @@ document.querySelectorAll('.mode[data-mode]').forEach(function(b){
 el('resumeBtn').addEventListener('click',function(){
   S=store.session; el('modeName').textContent=MODE_NAMES[S.mode];
   el('quizCard').classList.remove('hidden'); el('doneCard').classList.add('hidden');
-  show('quiz'); render();
+  show('quiz'); var _was=S.answeredCurrent,_la=S.lastAnswer; render(); S.answeredCurrent=_was; S.lastAnswer=_la; restoreAnswered();
 });
 el('nextBtn').addEventListener('click',nextQ);
 el('restartBtn').addEventListener('click',function(){if(S)startMode(S.mode);});
